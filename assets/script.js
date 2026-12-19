@@ -1,0 +1,11 @@
+(function(){var b=document.getElementById('burger'),m=document.getElementById('mobilemenu');
+if(b&&m)b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);});
+var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
+var here=location.pathname.split('/').pop()||'index.html';
+document.querySelectorAll('a[href]').forEach(function(a){if(a.getAttribute('href')===here)a.classList.add('active');});
+var cf=document.getElementById('contact-form');
+if(cf)cf.addEventListener('submit',function(e){e.preventDefault();var f=new FormData(cf);
+var s='Website enquiry: '+(f.get('service')||'General')+' - '+(f.get('name')||'');
+var body='Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\nPhone: '+(f.get('phone')||'-')+'\nBusiness: '+(f.get('business')||'-')+'\nService: '+f.get('service')+'\n\n'+f.get('message');
+location.href='mailto:support@gridrankers.com?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(body);
+var st=document.getElementById('form-status');if(st)st.textContent='Your email app should open addressed to support@gridrankers.com. Press send there to deliver it.';});})();
